@@ -51,8 +51,8 @@ class CatalogPage(BasePage):
             self.by_test_id("genre-select").select_option(genre)
         if platform is not None:
             self.by_test_id("platform-select").select_option(platform)
-        self.by_test_id("apply-filters-btn").click()
-        self.page.wait_for_load_state("networkidle")
+        with self.page.expect_response(lambda r: "/api/games" in r.url and r.status == 200):
+            self.by_test_id("apply-filters-btn").click()
 
     def get_game_cards(self) -> Locator:
         return self.page.locator("[data-testid^='game-card-']")
